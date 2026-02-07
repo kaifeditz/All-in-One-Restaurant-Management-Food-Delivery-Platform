@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaif Food - Order Delicious Food Online | Fast Delivery | Best Restaurants Near You</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">🍕 Kaif Food</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="all/trending.html" onclick="closeMenu()">Trending</a></li>
+                <li><a href="all/store.html" onclick="closeMenu()">Store</a></li>
+                <li><a href="all/contact.html" onclick="closeMenu()">Contact</a></li>
+                <li><a href="all/login.html" onclick="closeMenu()">Login</a></li>
+                <li class="cart-icon" onclick="toggleCart()">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Fast & Fresh Delivery</div>
+            <h1>Craving Something Delicious?<br>We've Got You Covered! 🍕</h1>
+            <p>Order from the best restaurants in your city and get it delivered hot & fresh to your doorstep in
+                minutes!</p>
+            <div class="hero-buttons">
+                <button class="btn-primary"
+                    onclick="document.getElementById('trending').scrollIntoView({behavior: 'smooth'})">
+                    🛍️ Order Now
+                </button>
+                <button class="btn-secondary"
+                    onclick="document.getElementById('trending').scrollIntoView({behavior: 'smooth'})">
+                    🔥 View Menu
+                </button>
+            </div>
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-text">
+                        <strong>30 Min Delivery</strong>
+                        <span>Lightning fast</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <strong>1000+ Dishes</strong>
+                        <span>Endless choices</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-text">
+                        <strong>Best Prices</strong>
+                        <span>Great deals daily</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <h2 class="section-title">Cooking Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>Season While Cooking</h3>
+                    <p>Always season your food while cooking, not after</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Rest Your Meat</h3>
+                    <p>Let meat rest for 5-10 minutes before serving</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Fresh Ingredients</h3>
+                    <p>Use fresh ingredients for maximum flavor</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Taste as You Cook</h3>
+                    <p>Taste as you cook to adjust seasoning perfectly</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Sharp Knives</h3>
+                    <p>Keep your knives sharp for better cooking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="dishes-section" id="trending">
+        <div class="container">
+            <h2 class="section-title">Popular Dishes</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">Order your favorite food now!</p>
+            <div class="dishes-grid">
+                <div class="dish-card">
+                    <div class="dish-image">🍕</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Margherita Pizza</h3>
+                            <span class="rating">⭐ 4.5</span>
+                        </div>
+                        <p class="delivery-time">🕐 25-30 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹299</span>
+                            <span class="original-price">₹399</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Margherita Pizza', 299)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍔</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Cheese Burger</h3>
+                            <span class="rating">⭐ 4.2</span>
+                        </div>
+                        <p class="delivery-time">🕐 20-25 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹199</span>
+                            <span class="original-price">₹249</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Cheese Burger', 199)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍱</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Sushi Platter</h3>
+                            <span class="rating">⭐ 5.0</span>
+                        </div>
+                        <p class="delivery-time">🕐 35-40 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹599</span>
+                            <span class="original-price">₹799</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Sushi Platter', 599)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍛</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Chicken Biryani</h3>
+                            <span class="rating">⭐ 4.6</span>
+                        </div>
+                        <p class="delivery-time">🕐 30-35 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹249</span>
+                            <span class="original-price">₹299</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Chicken Biryani', 249)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍝</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Creamy Pasta</h3>
+                            <span class="rating">⭐ 4.3</span>
+                        </div>
+                        <p class="delivery-time">🕐 20-25 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹179</span>
+                            <span class="original-price">₹229</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Creamy Pasta', 179)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🥞</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Pancake Stack</h3>
+                            <span class="rating">⭐ 4.7</span>
+                        </div>
+                        <p class="delivery-time">🕐 15-20 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹149</span>
+                            <span class="original-price">₹199</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Pancake Stack', 149)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍜</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Spicy Ramen</h3>
+                            <span class="rating">⭐ 4.8</span>
+                        </div>
+                        <p class="delivery-time">🕐 25-30 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹329</span>
+                            <span class="original-price">₹399</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Spicy Ramen', 329)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🌮</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Chicken Tacos</h3>
+                            <span class="rating">⭐ 4.4</span>
+                        </div>
+                        <p class="delivery-time">🕐 20-25 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹219</span>
+                            <span class="original-price">₹279</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Chicken Tacos', 219)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🥗</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Fresh Salad Bowl</h3>
+                            <span class="rating">⭐ 4.1</span>
+                        </div>
+                        <p class="delivery-time">🕐 15-20 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹159</span>
+                            <span class="original-price">₹199</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Fresh Salad Bowl', 159)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="dish-card">
+                    <div class="dish-image">🍨</div>
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Ice Cream Sundae</h3>
+                            <span class="rating">⭐ 4.6</span>
+                        </div>
+                        <p class="delivery-time">🕐 10-15 mins</p>
+                        <div class="price-section">
+                            <span class="current-price">₹129</span>
+                            <span class="original-price">₹169</span>
+                        </div>
+                        <p class="delivery-by">Delivered by Swiggy</p>
+                        <button class="add-to-cart" onclick="addToCart('Ice Cream Sundae', 129)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h3>Kaif Food</h3>
+                <p>India's largest food delivery platform. Order food from your favorite restaurants and get it
+                    delivered to your doorstep.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Swiggy One</a></li>
+                    <li><a href="#">Swiggy Instamart</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help & Support</a></li>
+                    <li><a href="#">Partner with us</a></li>
+                    <li><a href="#">Ride with us</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Aptech Computer Institute Rajouri Garden</p>
+                <p>+91 8810866760</p>
+                <p>mohdkaif15503@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Kaif Food. All Rights Reserved. | Designed with ❤️ in India</p>
+        </div>
+    </footer>
+</body>
+
+</html>

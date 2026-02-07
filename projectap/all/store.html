@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaif Food - All India Store Network</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .dashboard-header {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .dashboard-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.2);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1976D2;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-change.positive {
+            color: #4CAF50;
+        }
+
+        .stat-change.negative {
+            color: #f44336;
+        }
+
+        /* Store Table Section */
+        .section-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #1976D2;
+            margin-bottom: 25px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #E3F2FD;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #E3F2FD;
+            transform: scale(1.01);
+        }
+
+        .city-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            background: #E3F2FD;
+            color: #1976D2;
+        }
+
+        .order-count {
+            font-weight: 600;
+            color: #2196F3;
+            font-size: 18px;
+        }
+
+        .revenue-amount {
+            font-weight: 600;
+            color: #4CAF50;
+            font-size: 16px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #E8F5E9;
+            color: #4CAF50;
+        }
+
+        .status-busy {
+            background: #FFF3E0;
+            color: #FF9800;
+        }
+
+        /* Charts Section */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .chart-title {
+            font-size: 22px;
+            color: #1976D2;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        canvas {
+            max-height: 350px;
+        }
+
+        /* Top Performers */
+        .top-performer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #E3F2FD;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .top-performer:hover {
+            background: #BBDEFB;
+            transform: translateX(5px);
+        }
+
+        .performer-rank {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .performer-info {
+            flex: 1;
+        }
+
+        .performer-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .performer-location {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .performer-orders {
+            font-weight: 600;
+            color: #2196F3;
+            font-size: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 32px;
+            }
+            
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                padding: 20px;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #E3F2FD;
+            border-top-color: #2196F3;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1><i class="fas fa-utensils"></i> Kaif Food</h1>
+            <p>All India Store Network & Performance Dashboard</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-value">248</div>
+                <div class="stat-label">Total Stores</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 12% vs last month
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div class="stat-value">45,892</div>
+                <div class="stat-label">Daily Orders</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 18% vs last week
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <div class="stat-value">₹32.8L</div>
+                <div class="stat-label">Daily Revenue</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 22% vs yesterday
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-value">4.7</div>
+                <div class="stat-label">Average Rating</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 0.3 improvement
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <!-- Orders by City Chart -->
+            <div class="chart-card">
+                <h3 class="chart-title"><i class="fas fa-chart-bar"></i> Orders by City</h3>
+                <canvas id="cityOrdersChart"></canvas>
+            </div>
+
+            <!-- Monthly Trend Chart -->
+            <div class="chart-card">
+                <h3 class="chart-title"><i class="fas fa-chart-line"></i> Monthly Order Trend</h3>
+                <canvas id="monthlyTrendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Top Performing Stores -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Top 10 Performing Stores</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="top-performer">
+                        <div class="performer-rank">1</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Connaught Place</div>
+                            <div class="performer-location">New Delhi</div>
+                        </div>
+                        <div class="performer-orders">3,245</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">2</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Andheri West</div>
+                            <div class="performer-location">Mumbai</div>
+                        </div>
+                        <div class="performer-orders">2,987</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">3</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Koramangala</div>
+                            <div class="performer-location">Bangalore</div>
+                        </div>
+                        <div class="performer-orders">2,756</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">4</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Park Street</div>
+                            <div class="performer-location">Kolkata</div>
+                        </div>
+                        <div class="performer-orders">2,543</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">5</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Anna Nagar</div>
+                            <div class="performer-location">Chennai</div>
+                        </div>
+                        <div class="performer-orders">2,398</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="top-performer">
+                        <div class="performer-rank">6</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Banjara Hills</div>
+                            <div class="performer-location">Hyderabad</div>
+                        </div>
+                        <div class="performer-orders">2,234</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">7</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Gomti Nagar</div>
+                            <div class="performer-location">Lucknow</div>
+                        </div>
+                        <div class="performer-orders">2,145</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">8</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Satellite</div>
+                            <div class="performer-location">Ahmedabad</div>
+                        </div>
+                        <div class="performer-orders">1,987</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">9</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food Viman Nagar</div>
+                            <div class="performer-location">Pune</div>
+                        </div>
+                        <div class="performer-orders">1,876</div>
+                    </div>
+                    
+                    <div class="top-performer">
+                        <div class="performer-rank">10</div>
+                        <div class="performer-info">
+                            <div class="performer-name">Kaif Food MG Road</div>
+                            <div class="performer-location">Indore</div>
+                        </div>
+                        <div class="performer-orders">1,765</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Stores Table -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> All India Store Network</h2>
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Store ID</th>
+                            <th>Store Name</th>
+                            <th>City</th>
+                            <th>State</th>
+                            <th>Daily Orders</th>
+                            <th>Monthly Orders</th>
+                            <th>Revenue (Monthly)</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storesTableBody">
+                        <!-- Data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Revenue Distribution Chart -->
+        <div class="section-card">
+            <h2 class="section-title"><i class="fas fa-chart-pie"></i> Revenue Distribution by Region</h2>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Store Data
+        const storesData = [
+            // Delhi NCR
+            { id: 'KF001', name: 'Kaif Food Connaught Place', city: 'New Delhi', state: 'Delhi', dailyOrders: 3245, monthlyOrders: 97350, revenue: 7538250, rating: 4.8, status: 'active' },
+            { id: 'KF002', name: 'Kaif Food Karol Bagh', city: 'New Delhi', state: 'Delhi', dailyOrders: 1876, monthlyOrders: 56280, revenue: 4359720, rating: 4.6, status: 'active' },
+            { id: 'KF003', name: 'Kaif Food Lajpat Nagar', city: 'New Delhi', state: 'Delhi', dailyOrders: 1654, monthlyOrders: 49620, revenue: 3844950, rating: 4.7, status: 'active' },
+            { id: 'KF004', name: 'Kaif Food Dwarka', city: 'New Delhi', state: 'Delhi', dailyOrders: 1432, monthlyOrders: 42960, revenue: 3329100, rating: 4.5, status: 'active' },
+            { id: 'KF005', name: 'Kaif Food Noida Sector 18', city: 'Noida', state: 'Uttar Pradesh', dailyOrders: 2134, monthlyOrders: 64020, revenue: 4961550, rating: 4.7, status: 'active' },
+            { id: 'KF006', name: 'Kaif Food Gurgaon Cyber Hub', city: 'Gurgaon', state: 'Haryana', dailyOrders: 2567, monthlyOrders: 77010, revenue: 5967775, rating: 4.9, status: 'busy' },
+            
+            // Mumbai
+            { id: 'KF007', name: 'Kaif Food Andheri West', city: 'Mumbai', state: 'Maharashtra', dailyOrders: 2987, monthlyOrders: 89610, revenue: 6943775, rating: 4.8, status: 'busy' },
+            { id: 'KF008', name: 'Kaif Food Bandra', city: 'Mumbai', state: 'Maharashtra', dailyOrders: 2345, monthlyOrders: 70350, revenue: 5452125, rating: 4.7, status: 'active' },
+            { id: 'KF009', name: 'Kaif Food Thane', city: 'Thane', state: 'Maharashtra', dailyOrders: 1765, monthlyOrders: 52950, revenue: 4103625, rating: 4.6, status: 'active' },
+            { id: 'KF010', name: 'Kaif Food Powai', city: 'Mumbai', state: 'Maharashtra', dailyOrders: 1987, monthlyOrders: 59610, revenue: 4619775, rating: 4.7, status: 'active' },
+            
+            // Bangalore
+            { id: 'KF011', name: 'Kaif Food Koramangala', city: 'Bangalore', state: 'Karnataka', dailyOrders: 2756, monthlyOrders: 82680, revenue: 6407700, rating: 4.8, status: 'busy' },
+            { id: 'KF012', name: 'Kaif Food Indiranagar', city: 'Bangalore', state: 'Karnataka', dailyOrders: 2234, monthlyOrders: 67020, revenue: 5193550, rating: 4.7, status: 'active' },
+            { id: 'KF013', name: 'Kaif Food Whitefield', city: 'Bangalore', state: 'Karnataka', dailyOrders: 1876, monthlyOrders: 56280, revenue: 4359720, rating: 4.6, status: 'active' },
+            { id: 'KF014', name: 'Kaif Food Jayanagar', city: 'Bangalore', state: 'Karnataka', dailyOrders: 1654, monthlyOrders: 49620, revenue: 3844950, rating: 4.5, status: 'active' },
+            
+            // Kolkata
+            { id: 'KF015', name: 'Kaif Food Park Street', city: 'Kolkata', state: 'West Bengal', dailyOrders: 2543, monthlyOrders: 76290, revenue: 5912475, rating: 4.7, status: 'active' },
+            { id: 'KF016', name: 'Kaif Food Salt Lake', city: 'Kolkata', state: 'West Bengal', dailyOrders: 1765, monthlyOrders: 52950, revenue: 4103625, rating: 4.6, status: 'active' },
+            { id: 'KF017', name: 'Kaif Food Ballygunge', city: 'Kolkata', state: 'West Bengal', dailyOrders: 1543, monthlyOrders: 46290, revenue: 3587475, rating: 4.5, status: 'active' },
+            
+            // Chennai
+            { id: 'KF018', name: 'Kaif Food Anna Nagar', city: 'Chennai', state: 'Tamil Nadu', dailyOrders: 2398, monthlyOrders: 71940, revenue: 5575350, rating: 4.7, status: 'active' },
+            { id: 'KF019', name: 'Kaif Food T Nagar', city: 'Chennai', state: 'Tamil Nadu', dailyOrders: 2145, monthlyOrders: 64350, revenue: 4987125, rating: 4.6, status: 'active' },
+            { id: 'KF020', name: 'Kaif Food Velachery', city: 'Chennai', state: 'Tamil Nadu', dailyOrders: 1876, monthlyOrders: 56280, revenue: 4359720, rating: 4.6, status: 'active' },
+            
+            // Hyderabad
+            { id: 'KF021', name: 'Kaif Food Banjara Hills', city: 'Hyderabad', state: 'Telangana', dailyOrders: 2234, monthlyOrders: 67020, revenue: 5193550, rating: 4.7, status: 'active' },
+            { id: 'KF022', name: 'Kaif Food Gachibowli', city: 'Hyderabad', state: 'Telangana', dailyOrders: 1987, monthlyOrders: 59610, revenue: 4619775, rating: 4.6, status: 'active' },
+            { id: 'KF023', name: 'Kaif Food Madhapur', city: 'Hyderabad', state: 'Telangana', dailyOrders: 1765, monthlyOrders: 52950, revenue: 4103625, rating: 4.6, status: 'active' },
+            
+            // Pune
+            { id: 'KF024', name: 'Kaif Food Viman Nagar', city: 'Pune', state: 'Maharashtra', dailyOrders: 1876, monthlyOrders: 56280, revenue: 4359720, rating: 4.6, status: 'active' },
+            { id: 'KF025', name: 'Kaif Food Koregaon Park', city: 'Pune', state: 'Maharashtra', dailyOrders: 1654, monthlyOrders: 49620, revenue: 3844950, rating: 4.5, status: 'active' },
+            
+            // Ahmedabad
+            { id: 'KF026', name: 'Kaif Food Satellite', city: 'Ahmedabad', state: 'Gujarat', dailyOrders: 1987, monthlyOrders: 59610, revenue: 4619775, rating: 4.6, status: 'active' },
+            { id: 'KF027', name: 'Kaif Food Vastrapur', city: 'Ahmedabad', state: 'Gujarat', dailyOrders: 1543, monthlyOrders: 46290, revenue: 3587475, rating: 4.5, status: 'active' },
+            
+            // Lucknow
+            { id: 'KF028', name: 'Kaif Food Gomti Nagar', city: 'Lucknow', state: 'Uttar Pradesh', dailyOrders: 2145, monthlyOrders: 64350, revenue: 4987125, rating: 4.7, status: 'active' },
+            { id: 'KF029', name: 'Kaif Food Hazratganj', city: 'Lucknow', state: 'Uttar Pradesh', dailyOrders: 1432, monthlyOrders: 42960, revenue: 3329100, rating: 4.5, status: 'active' },
+            
+            // Indore
+            { id: 'KF030', name: 'Kaif Food MG Road', city: 'Indore', state: 'Madhya Pradesh', dailyOrders: 1765, monthlyOrders: 52950, revenue: 4103625, rating: 4.6, status: 'active' }
+        ];
+
+        // Populate Table
+        function populateTable() {
+            const tbody = document.getElementById('storesTableBody');
+            storesData.forEach(store => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${store.id}</strong></td>
+                    <td>${store.name}</td>
+                    <td><span class="city-badge">${store.city}</span></td>
+                    <td>${store.state}</td>
+                    <td><span class="order-count">${store.dailyOrders.toLocaleString('en-IN')}</span></td>
+                    <td>${store.monthlyOrders.toLocaleString('en-IN')}</td>
+                    <td><span class="revenue-amount">₹${(store.revenue / 100000).toFixed(2)}L</span></td>
+                    <td><i class="fas fa-star" style="color: #FFC107;"></i> ${store.rating}</td>
+                    <td><span class="status-badge status-${store.status}">${store.status.toUpperCase()}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // City Orders Chart
+        function createCityOrdersChart() {
+            const cityTotals = {};
+            storesData.forEach(store => {
+                if (cityTotals[store.city]) {
+                    cityTotals[store.city] += store.dailyOrders;
+                } else {
+                    cityTotals[store.city] = store.dailyOrders;
+                }
+            });
+
+            const sortedCities = Object.entries(cityTotals)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+
+            const ctx = document.getElementById('cityOrdersChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: sortedCities.map(item => item[0]),
+                    datasets: [{
+                        label: 'Daily Orders',
+                        data: sortedCities.map(item => item[1]),
+                        backgroundColor: 'rgba(33, 150, 243, 0.8)',
+                        borderColor: 'rgba(33, 150, 243, 1)',
+                        borderWidth: 2,
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Monthly Trend Chart
+        function createMonthlyTrendChart() {
+            const ctx = document.getElementById('monthlyTrendChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Total Orders (in thousands)',
+                        data: [32, 35, 38, 42, 45, 48, 52, 56, 61, 65, 70, 76],
+                        borderColor: 'rgba(33, 150, 243, 1)',
+                        backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Revenue Distribution Chart
+        function createRevenueChart() {
+            const regionRevenue = {
+                'North India': 0,
+                'South India': 0,
+                'West India': 0,
+                'East India': 0
+            };
+
+            storesData.forEach(store => {
+                if (['Delhi', 'Uttar Pradesh', 'Haryana', 'Punjab'].includes(store.state)) {
+                    regionRevenue['North India'] += store.revenue;
+                } else if (['Karnataka', 'Tamil Nadu', 'Telangana', 'Andhra Pradesh'].includes(store.state)) {
+                    regionRevenue['South India'] += store.revenue;
+                } else if (['Maharashtra', 'Gujarat', 'Rajasthan', 'Goa'].includes(store.state)) {
+                    regionRevenue['West India'] += store.revenue;
+                } else {
+                    regionRevenue['East India'] += store.revenue;
+                }
+            });
+
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(regionRevenue),
+                    datasets: [{
+                        data: Object.values(regionRevenue),
+                        backgroundColor: [
+                            'rgba(33, 150, 243, 0.8)',
+                            'rgba(76, 175, 80, 0.8)',
+                            'rgba(255, 152, 0, 0.8)',
+                            'rgba(156, 39, 176, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(33, 150, 243, 1)',
+                            'rgba(76, 175, 80, 1)',
+                            'rgba(255, 152, 0, 1)',
+                            'rgba(156, 39, 176, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateTable();
+            createCityOrdersChart();
+            createMonthlyTrendChart();
+            createRevenueChart();
+        });
+    </script>
+</body>
+</html>
